@@ -1,0 +1,211 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{ctexart} % 设置文章类型，正文字号与纸张大小
+
+% 页面与正文常用宏包
+\usepackage[margin=2cm]{geometry} % 设置页面四周页边距
+\usepackage{graphicx}             % 插入图片
+\usepackage{amsmath}              % 提供cases、aligned等数学公式环境
+\usepackage{amssymb}              % 提供\therefore等扩展数学符号
+\usepackage{booktabs}             % 提供\toprule、\midrule、\bottomrule三线表命令
+\usepackage{float}                % 提供[H]固定图片、表格位置
+\usepackage{subcaption}           % 提供subfigure子图环境及子图标题
+\usepackage{wrapfig}              % 提供wrapfigure图文环绕环境
+\usepackage{fancyhdr}             % 自定义页眉和页脚
+\usepackage{hyperref}             % 生成超链接
+\usepackage{needspace}            % 避免标题与正文被分页拆开
+
+% 页眉页脚
+\pagestyle{fancy}                  % 启用fancyhdr定义的页面样式
+\fancyhf{}                         % 清空默认页眉和页脚
+\fancyfoot[C]{\thepage}            % 在页脚中央显示页码
+\renewcommand{\headrulewidth}{0pt} % 隐藏页眉横线
+\renewcommand{\footrulewidth}{0pt} % 隐藏页脚横线
+
+% 超链接
+\hypersetup{
+  colorlinks=true,                % 使用彩色文字链接，而非带边框的链接
+  linkcolor=red,                 % 目录、公式及图表交叉引用的颜色
+  filecolor=cyan,                 % 本地文件链接的颜色
+  urlcolor=blue,                  % 网址链接的颜色
+  pdftitle={万用表的设计预习报告},     % 写入PDF文档属性的标题
+  bookmarksnumbered=true          % PDF书签显示章节编号
+}
+
+% 定义字号命令
+\newcommand{\chuhao}{\fontsize{42pt}{63pt}\selectfont}
+\newcommand{\xiaochu}{\fontsize{36pt}{54pt}\selectfont}
+\newcommand{\yihao}{\fontsize{26pt}{39pt}\selectfont}
+\newcommand{\xiaoyi}{\fontsize{24pt}{36pt}\selectfont}
+\newcommand{\erhao}{\fontsize{22pt}{33pt}\selectfont}
+\newcommand{\xiaoer}{\fontsize{18pt}{27pt}\selectfont}
+\newcommand{\sanhao}{\fontsize{16pt}{24pt}\selectfont}
+\newcommand{\xiaosan}{\fontsize{15pt}{22.5pt}\selectfont}
+\newcommand{\sihao}{\fontsize{14pt}{21pt}\selectfont}
+\newcommand{\xiaosi}{\fontsize{12pt}{18pt}\selectfont}
+\newcommand{\wuhao}{\fontsize{10.5pt}{15.75pt}\selectfont}
+\newcommand{\xiaowu}{\fontsize{9pt}{13.5pt}\selectfont}
+
+% 章节格式
+\ctexset{
+  section={
+    format={\CJKfontspec[AutoFakeBold=2.5]{KaiTi}\sanhao\bfseries}, % 一级标题使用三号加粗楷体
+    name={,、},                                                    % 在中文章节序号后添加顿号
+    number=\chinese{section},                                      % 一级标题编号使用“一、二、三”形式
+    aftername={}                                                   % 取消编号与标题文字之间的空格
+  },
+  subsection={
+    format={\CJKfontspec[AutoFakeBold=2.5]{KaiTi}\sihao\bfseries}, % 二级标题使用四号加粗楷体
+  },
+  subsubsection={
+    format={\CJKfontspec[AutoFakeBold=2.5]{KaiTi}\xiaosi\bfseries}, % 三级标题使用小四加粗楷体
+  }
+}
+
+\begin{document}
+
+% 封面
+\thispagestyle{fancy} % 封面保留底部居中的页码
+\fancyfoot[C]{\thepage}
+\begin{center}
+  \CJKfontspec[AutoFakeBold=2.5]{KaiTi}\bfseries % 封面中文使用楷体并人工加粗，西文同时加粗
+  \vspace*{2.0cm}
+  \xiaochu 
+    物理实验预习报告
+
+  \vspace{3.8cm}
+  \begin{minipage}{10.0cm}
+    \sanhao
+    \makebox[2.6cm][l]{实验名称：}
+    \underline{\makebox[7.0cm][c]{万用表的设计}}\par\vspace{12pt}
+
+    \makebox[2.6cm][l]{指导老师：}
+    \underline{\makebox[7.0cm][c]{施博通}}\par\vspace{12pt}
+  \end{minipage}
+
+  \vspace{3.8cm}
+  \begin{minipage}{10.0cm}
+    \sihao
+    \makebox[1.4cm][l]{班级：}
+    \underline{\makebox[8.0cm][c]{信工2503}}\par\vspace{10pt}
+
+    \makebox[1.4cm][l]{姓名：}
+    \underline{\makebox[8.0cm][c]{陈源}}\par\vspace{10pt}
+
+    \makebox[1.4cm][l]{学号：}
+    \underline{\makebox[8.0cm][c]{3250103617}}
+  \end{minipage}
+
+  \vspace{1.8cm}
+  \sihao
+    实验日期：
+    \underline{\makebox[0.7cm][c]{2026}}年
+    \underline{\makebox[0.7cm][c]{12}}月
+    \underline{\makebox[0.7cm][c]{9}}日
+    星期\underline{\makebox[0.7cm][c]{三}}上午
+
+  \vspace{0.7cm}
+  \sihao 
+    浙江大学物理实验教学中心
+\end{center}
+
+\newpage
+\xiaosi\songti\mdseries % 后续正文统一使用小四不加粗的宋体
+
+\section{预习报告（10分）}
+
+  \subsection{实验综述（5分）}
+  指针式万用表的测量机构是磁电式电流计，通常称为表头。
+  表头允许通过的电流很小，因此测量较大电流时需并联分流电阻，测量电压时需串联分压电阻；
+  测量电阻时，则由内置电源和待测电阻构成回路，通过表头电流反映电阻大小。
+  本实验所用表头的满偏电流为$I_g=1\,\mathrm{mA}$，内阻$R_g$以仪器标注值为准。
+
+    \subsubsection{电流表设计}
+    \begin{wrapfigure}[8]{r}{0.3\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{figures/图1.png}
+      \caption{多量程电流表}
+    \end{wrapfigure}
+
+    图1采用闭路式分流电路。接入分流电阻后，表头可扩展为$5\,\mathrm{mA}$和$10\,\mathrm{mA}$两个量程。
+    由满量程时的分流关系可得
+    \[
+      R_1+R_2=\frac{R_g}{4},\qquad
+      R_1=\frac{R_g+R_2}{9}
+    \]
+
+    因此$R_1=R_2=R_g/8$。大部分被测电流经过分流电阻，表头只承担很小一部分。
+    校准时，将改装表与标准电流表串联，从较小电流开始逐点比较示数，并注意避免表头超过满偏位置。
+
+    \subsubsection{电压表设计}
+    \begin{wrapfigure}[8]{r}{0.3\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{figures/图2.png}
+      \caption{多量程电压表}
+    \end{wrapfigure}
+
+    将$5\,\mathrm{mA}$挡作为新的等效表头后，满偏电流为$I_g'=5\,\mathrm{mA}$，等效内阻为$R_g'=R_g/5$。
+    按图2接入分压电阻，即可得到$5\,\mathrm{V}$和$10\,\mathrm{V}$两个电压量程：
+    \[
+      R_3=\frac{5\,\mathrm{V}}{I_g'}-R_g',\qquad
+      R_4=\frac{5\,\mathrm{V}}{I_g'}
+    \]
+
+    其中，$R_3$为$5\,\mathrm{V}$挡的附加电阻，$R_4$承担$5\,\mathrm{V}$到$10\,\mathrm{V}$增加的电压。
+    校准时，将改装表与标准电压表并联，逐点比较并记录示值差。
+
+    \subsubsection{欧姆表设计}
+    \begin{wrapfigure}[8]{r}{0.3\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{figures/图3.png}
+      \caption{欧姆表}
+    \end{wrapfigure}
+
+    测量电阻时，被测电阻$R_x$与内置电源、表头和$R_6$构成回路。
+    按图3接线，先短接$a$、$b$，调节$R_6$使表头满偏，这一过程称为欧姆调零。
+    设电源内阻计入后的总内阻为$R_{\text{内}}$，则
+    \[
+      I_0=\frac{\mathcal{E}}{R_{\text{内}}}=I_g',\qquad
+      I_x=\frac{\mathcal{E}}{R_{\text{内}}+R_x}
+    \]
+
+    当$R_x=R_{\text{内}}$时，电流为满偏值的一半，因此$R_{\text{内}}$也是中值电阻。
+    接入已知电阻并记录相应电流，便可绘出$I_x$--$R_x$刻度曲线。
+    $R_x$增大时电流减小，故零欧姆位于满偏端，$R_x\to\infty$对应零电流端，大阻值刻度更密集。
+    换挡后应重新短接调零；测量时，待测电阻必须与外部电源断开，以免影响读数或损坏表头。
+
+  \subsection{实验重点（3分）}
+  \begin{enumerate}
+    \item 理解分流、分压及欧姆表测阻原理。
+    \item 掌握多量程电流表、电压表的设计与校准。
+    \item 掌握欧姆调零及非均匀电阻刻度的制作。
+  \end{enumerate}
+
+  \subsection{实验难点（2分）}
+  \begin{enumerate}
+    \item 正确分析不同挡位的分流路径和等效内阻。
+    \item 控制表头不过载，减小电阻偏差与读数误差。
+    \item 理解欧姆表中值电阻、调零及非线性刻度。
+  \end{enumerate}
+
+\vspace*{\fill} % 使下面内容在页面底部显示
+\noindent
+\begin{minipage}{\textwidth}
+  注意事项：
+
+  \begingroup
+    \setlength{\leftskip}{2em} % 1--4整体向右缩进两个汉字宽度
+    1. 用PDF格式上传“实验报告”，文件名：学生姓名+学号+实验名称+周次。
+
+    2. “实验报告”必须递交在“学在浙大”本课程内对应实验项目的“作业”模块内。
+
+    3. “实验报告”成绩必须在“浙江大学物理实验教学中心网站”-“选课系统”内查询。
+
+    4. 教学评价必须在“浙江大学物理实验教学中心网站”-“选课系统”内进行，学生必须进行教学评价，才能看到实验报告成绩，教学评价须在本次实验结束之后3天内进行。\par
+  \endgroup
+
+  \begin{center}
+    {\CJKfontspec[AutoFakeBold=2.5]{SimSun}\bfseries 浙江大学物理实验教学中心制}
+  \end{center}
+\end{minipage}
+
+\end{document}

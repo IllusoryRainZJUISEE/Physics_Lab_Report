@@ -1,0 +1,423 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{ctexart} % 设置文章类型，正文字号与纸张大小
+
+% 页面与正文常用宏包
+\usepackage[margin=2cm]{geometry} % 设置页面四周页边距
+\usepackage{graphicx}             % 插入图片
+\usepackage{amsmath}              % 提供cases、aligned等数学公式环境
+\usepackage{amssymb}              % 提供\therefore等扩展数学符号
+\usepackage{booktabs}             % 提供\toprule、\midrule、\bottomrule三线表命令
+\usepackage{float}                % 提供[H]固定图片、表格位置
+\usepackage{subcaption}           % 提供subfigure子图环境及子图标题
+\usepackage{wrapfig}              % 提供wrapfigure图文环绕环境
+\usepackage{fancyhdr}             % 自定义页眉和页脚
+\usepackage{hyperref}             % 生成超链接
+
+% 页眉页脚
+\pagestyle{fancy}                  % 启用fancyhdr定义的页面样式
+\fancyhf{}                         % 清空默认页眉和页脚
+\fancyfoot[C]{\thepage}            % 在页脚中央显示页码
+\renewcommand{\headrulewidth}{0pt} % 隐藏页眉横线
+\renewcommand{\footrulewidth}{0pt} % 隐藏页脚横线
+
+% 超链接
+\hypersetup{
+  colorlinks=true,                % 使用彩色文字链接，而非带边框的链接
+  linkcolor=red,                 % 目录、公式及图表交叉引用的颜色
+  filecolor=cyan,                 % 本地文件链接的颜色
+  urlcolor=blue,                  % 网址链接的颜色
+  pdftitle={万用表的设计报告},     % 写入PDF文档属性的标题
+  bookmarksnumbered=true          % PDF书签显示章节编号
+}
+
+% 定义字号命令
+\newcommand{\chuhao}{\fontsize{42pt}{63pt}\selectfont}
+\newcommand{\xiaochu}{\fontsize{36pt}{54pt}\selectfont}
+\newcommand{\yihao}{\fontsize{26pt}{39pt}\selectfont}
+\newcommand{\xiaoyi}{\fontsize{24pt}{36pt}\selectfont}
+\newcommand{\erhao}{\fontsize{22pt}{33pt}\selectfont}
+\newcommand{\xiaoer}{\fontsize{18pt}{27pt}\selectfont}
+\newcommand{\sanhao}{\fontsize{16pt}{24pt}\selectfont}
+\newcommand{\xiaosan}{\fontsize{15pt}{22.5pt}\selectfont}
+\newcommand{\sihao}{\fontsize{14pt}{21pt}\selectfont}
+\newcommand{\xiaosi}{\fontsize{12pt}{18pt}\selectfont}
+\newcommand{\wuhao}{\fontsize{10.5pt}{15.75pt}\selectfont}
+\newcommand{\xiaowu}{\fontsize{9pt}{13.5pt}\selectfont}
+
+% 章节格式
+\ctexset{
+  section={
+    format={\CJKfontspec[AutoFakeBold=2.5]{KaiTi}\sanhao\bfseries}, % 一级标题使用三号加粗楷体
+    name={,、},                                                    % 在中文章节序号后添加顿号
+    number=\chinese{section},                                      % 一级标题编号使用“一、二、三”形式
+    aftername={}                                                   % 取消编号与标题文字之间的空格
+  },
+  subsection={
+    format={\CJKfontspec[AutoFakeBold=2.5]{KaiTi}\sihao\bfseries}, % 二级标题使用四号加粗楷体                                               
+  },
+  subsubsection={
+    format={\CJKfontspec[AutoFakeBold=2.5]{KaiTi}\xiaosi\bfseries}, % 三级标题使用小四加粗楷体
+  }
+}
+\begin{document}
+
+% 封面
+\thispagestyle{fancy} % 封面保留底部居中的页码
+\fancyfoot[C]{\thepage}
+\begin{center}
+  \CJKfontspec[AutoFakeBold=2.5]{KaiTi}\bfseries % 封面中文使用楷体并人工加粗，西文同时加粗
+  \vspace{0.8cm}
+  \includegraphics[width=8.2cm]{figures/head.png}
+
+  \vspace{0.2cm}
+  \xiaochu 
+    物理实验报告
+
+  \vspace{3.5cm}
+  \begin{minipage}{10.0cm}
+    \sanhao
+    \makebox[2.6cm][l]{实验名称：}
+    \underline{\makebox[7.0cm][c]{万用表的设计}}\par\vspace{12pt}
+
+    \makebox[2.6cm][l]{实验桌号：}
+    \underline{\makebox[7.0cm][c]{12}}\par\vspace{12pt}
+
+    \makebox[2.6cm][l]{指导教师：}
+    \underline{\makebox[7.0cm][c]{施博通}}
+  \end{minipage}
+
+  \vspace{3.5cm}
+  \begin{minipage}{10.0cm}
+    \sihao
+    \makebox[1.4cm][l]{班级：}
+    \underline{\makebox[8.0cm][c]{信工2503}}\par\vspace{10pt}
+
+    \makebox[1.4cm][l]{姓名：}
+    \underline{\makebox[8.0cm][c]{陈源}}\par\vspace{10pt}
+
+    \makebox[1.4cm][l]{学号：}
+    \underline{\makebox[8.0cm][c]{3250103617}}
+  \end{minipage}
+
+  \vspace{2.0cm}
+  \sihao
+    实验日期：
+    \underline{\makebox[0.7cm][c]{2026}}年
+    \underline{\makebox[0.7cm][c]{12}}月
+    \underline{\makebox[0.7cm][c]{9}}日
+    星期\underline{\makebox[0.7cm][c]{三}}上午
+
+  \vspace{0.7cm}
+  \sihao 
+    浙江大学物理实验教学中心
+\end{center}
+
+\newpage
+\xiaosi\songti\mdseries % 后续正文统一使用小四不加粗的宋体
+
+\section{预习报告（10分）}
+
+  \subsection{实验综述（5分）}
+  指针式万用表的测量机构是磁电式电流计，通常称为表头。
+  表头允许通过的电流很小，因此测量较大电流时需并联分流电阻，测量电压时需串联分压电阻；
+  测量电阻时，则由内置电源和待测电阻构成回路，通过表头电流反映电阻大小。
+  本实验所用表头的满偏电流为$I_g=1\,\mathrm{mA}$，内阻$R_g$以仪器标注值为准。
+
+    \subsubsection{电流表设计}
+    \begin{wrapfigure}[8]{r}{0.3\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{figures/图1.png}
+      \caption{多量程电流表}
+    \end{wrapfigure}
+
+    图1采用闭路式分流电路。接入分流电阻后，表头可扩展为$5\,\mathrm{mA}$和$10\,\mathrm{mA}$两个量程。
+    由满量程时的分流关系可得
+    \[
+      R_1+R_2=\frac{R_g}{4},\qquad
+      R_1=\frac{R_g+R_2}{9}
+    \]
+
+    因此$R_1=R_2=R_g/8$。大部分被测电流经过分流电阻，表头只承担很小一部分。
+    校准时，将改装表与标准电流表串联，从较小电流开始逐点比较示数，并注意避免表头超过满偏位置。
+
+    \subsubsection{电压表设计}
+    \begin{wrapfigure}[8]{r}{0.3\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{figures/图2.png}
+      \caption{多量程电压表}
+    \end{wrapfigure}
+
+    将$5\,\mathrm{mA}$挡作为新的等效表头后，满偏电流为$I_g'=5\,\mathrm{mA}$，等效内阻为$R_g'=R_g/5$。
+    按图2接入分压电阻，即可得到$5\,\mathrm{V}$和$10\,\mathrm{V}$两个电压量程：
+    \[
+      R_3=\frac{5\,\mathrm{V}}{I_g'}-R_g',\qquad
+      R_4=\frac{5\,\mathrm{V}}{I_g'}
+    \]
+
+    其中，$R_3$为$5\,\mathrm{V}$挡的附加电阻，$R_4$承担$5\,\mathrm{V}$到$10\,\mathrm{V}$增加的电压。
+    校准时，将改装表与标准电压表并联，逐点比较并记录示值差。
+
+    \subsubsection{欧姆表设计}
+    \begin{wrapfigure}[8]{r}{0.3\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{figures/图3.png}
+      \caption{欧姆表}
+    \end{wrapfigure}
+
+    测量电阻时，被测电阻$R_x$与内置电源、表头和$R_6$构成回路。
+    按图3接线，先短接$a$、$b$，调节$R_6$使表头满偏，这一过程称为欧姆调零。
+    设电源内阻计入后的总内阻为$R_{\text{内}}$，则
+    \[
+      I_0=\frac{\mathcal{E}}{R_{\text{内}}}=I_g',\qquad
+      I_x=\frac{\mathcal{E}}{R_{\text{内}}+R_x}
+    \]
+
+    当$R_x=R_{\text{内}}$时，电流为满偏值的一半，因此$R_{\text{内}}$也是中值电阻。
+    接入已知电阻并记录相应电流，便可绘出$I_x$--$R_x$刻度曲线。
+    $R_x$增大时电流减小，故零欧姆位于满偏端，$R_x\to\infty$对应零电流端，大阻值刻度更密集。
+    换挡后应重新短接调零；测量时，待测电阻必须与外部电源断开，以免影响读数或损坏表头。
+
+  \subsection{实验重点（3分）}
+  \begin{enumerate}
+    \item 理解分流、分压及欧姆表测阻原理。
+    \item 掌握多量程电流表、电压表的设计与校准。
+    \item 掌握欧姆调零及非均匀电阻刻度的制作。
+  \end{enumerate}
+
+  \subsection{实验难点（2分）}
+  \begin{enumerate}
+    \item 正确分析不同挡位的分流路径和等效内阻。
+    \item 控制表头不过载，减小电阻偏差与读数误差。
+    \item 理解欧姆表中值电阻、调零及非线性刻度。
+  \end{enumerate}
+
+\section{实验操作与原始数据（50分）}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{figures/图4.png}
+  \caption{实验原始数据}
+\end{figure}
+
+\section{结果与分析（30分）}
+
+  \subsection{数据处理与结果（20分）}
+  先明确示值误差定义为改装读数与标准读数之差：
+  \[
+    \Delta I=I_G-I_B,\qquad \Delta V=V_G-V_B
+  \]
+
+  最大引用误差按最大绝对示值误差与设计量程之比计算，并据此确定等级指标。
+
+    \subsubsection{改装电流表}
+    先进行电流表的设计。
+    实验所用表头电阻$R_g=232\,\Omega$，将其改装为$5\,\mathrm{mA}$电流表所需的并联分流电阻为
+    \[
+      R_2=\frac{I_gR_g}{I_{\mathrm{FS}}-I_g}
+      =\frac{1\,\mathrm{mA}\times232\,\Omega}{5\,\mathrm{mA}-1\,\mathrm{mA}}
+      =58\,\Omega
+    \]
+
+    实验采用分流电阻$R_2=58\,\Omega$，与表头并联构成$5\,\mathrm{mA}$电流表，并检查此时标准表和表头示数可恰好达到最大示数。
+    即校准时先使两表在$5.00\,\mathrm{mA}$处读数一致，再从高值向低值调节并记录标准表示数。
+
+    \begin{table}[H]
+      \centering
+      \caption{电流表校准数据}
+      \begin{tabular}{cccccc}
+        \toprule
+        改装读数$I_G$（mA） & 1.00 & 2.00 & 3.00 & 4.00 & 5.00 \\
+        原表头读数$I$（mA） & 0.20 & 0.40 & 0.60 & 0.80 & 1.00 \\
+        \midrule
+        标准读数$I_B$（mA） & 0.95 & 2.05 & 3.00 & 3.95 & 5.00 \\
+        示值误差$\Delta I$（mA） & 0.05 & -0.05 & 0.00 & 0.05 & 0.00 \\
+        \bottomrule
+      \end{tabular}
+    \end{table}
+
+    \begin{figure}[H]
+      \centering
+      \includegraphics[width=0.6\textwidth]{figures/图5.png}
+      \caption{改装电流表$I_G$--$I_B$校准曲线}
+    \end{figure}
+
+    如图5所示，校准点非常接近$I_G=I_B$直线。
+    由表中数据，最大绝对示值误差为$0.05\,\mathrm{mA}$，最大引用误差为
+    \[
+      k_I=\frac{\max|\Delta I|}{5\,\mathrm{mA}}\times100\%
+      =\frac{0.05}{5}\times100\%=1.0\%
+    \]
+
+    根据本次校准数据，可得改装电流表的最大引用误差为$1.0\%$，等级指标为1.0级。
+
+    \subsubsection{改装电压表}
+    然后进行电压表的设计。
+    表头与分流电阻并联后的等效内阻为
+    \[
+      R_g'=R_g\parallel R_2=\frac{232\times58}{232+58}\,\Omega=46.4\,\Omega
+    \]
+
+    将并联部分作为满偏电流为$I_g'=5\,\mathrm{mA}$、内阻为$R_g'=46.4\,\Omega$的等效电流表，
+    $5\,\mathrm{V}$挡所需的串联电阻为
+    \[
+      R_{3,\text{计算}}=\frac{5\,\mathrm{V}}{5\,\mathrm{mA}}-46.4\,\Omega
+      =953.6\,\Omega
+    \]
+
+    实际操作时先将$R_3$设为理论值$953.6\,\Omega$，再与标准电压表比较并微调，最终调至$993.6\,\Omega$。
+    先使两表在最高测点$4.50\,\mathrm{V}$处读数对应，再向低值调节，
+    记录改装表指示$4.00$、$3.00$、$2.00$、$1.00\,\mathrm{V}$时的标准表示数。
+    以$5\,\mathrm{V}$设计刻度读数时，原表头每$0.20\,\mathrm{mA}$对应改装读数$1.00\,\mathrm{V}$。
+
+    \begin{table}[H]
+      \centering
+      \caption{电压表校准数据}
+      \begin{tabular}{cccccc}
+        \toprule
+        改装读数$V_G$（V） & 1.00 & 2.00 & 3.00 & 4.00 & 4.50 \\
+        原表头读数$I$（mA） & 0.20 & 0.40 & 0.60 & 0.80 & 0.90 \\
+        \midrule
+        标准读数$V_B$（V） & 0.95 & 1.95 & 2.95 & 4.00 & 4.50 \\
+        示值误差$\Delta V$（V） & 0.05 & 0.05 & 0.05 & 0.00 & 0.00 \\
+        \bottomrule
+      \end{tabular}
+    \end{table}
+
+    \begin{figure}[H]
+      \centering
+      \includegraphics[width=0.6\textwidth]{figures/图6.png}
+      \caption{改装电压表$V_G$--$V_B$校准曲线}
+    \end{figure}
+
+    如图6所示，校准点非常接近$V_G=V_B$直线。
+    最大绝对示值误差为$0.05\,\mathrm{V}$，仍按设计量程$5\,\mathrm{V}$计算：
+    \[
+      k_V=\frac{\max|\Delta V|}{5\,\mathrm{V}}\times100\%
+      =\frac{0.05}{5}\times100\%=1.0\%
+    \]
+
+    本次电压校准范围为$1.00$至$4.50\,\mathrm{V}$。
+    根据校准数据，可得最大引用误差为$1.0\%$，等级指标为1.0级。
+
+    \subsubsection{改装欧姆表}
+    最后进行欧姆表的设计。
+    先短接调零，得外接可调电阻为$R_{3,\Omega}=251.5\,\Omega$。
+    由并联部分的等效内阻和串联调零电阻计算，欧姆表的理论内阻为
+    \[
+      R_{\Sigma,\text{计算}}=R_g'+R_{3,\Omega}
+      =46.4\,\Omega+251.5\,\Omega=297.9\,\Omega
+    \]
+
+    然后接入电阻箱，先调到半偏，测得中值电阻为
+    \[
+      R_{\text{中}}=R_{\Sigma,\text{半偏}}=308.2\,\Omega
+    \]
+
+    实测中值电阻比理论内阻$297.9\,\Omega$大$10.3\,\Omega$，相对偏差为
+    \[
+      \frac{308.2-297.9}{297.9}\times100\%\approx3.46\%
+    \]
+
+    得中值电阻相对于理论内阻的偏差为$3.46\%$。
+
+    \begin{table}[H]
+      \centering
+      \caption{欧姆表测定数据}
+      \begin{tabular}{cccccccccccc}
+        \toprule
+        原表头读数$I$（mA） & 0.10 & 0.20 & 0.30 & 0.40 & 0.50 & 0.60 & 0.70 & 0.80 & 0.90 & 1.00 & 0 \\
+        \midrule
+        变阻箱电阻$R_x$（$\Omega$） & 2692.0 & 1236.0 & 709.0 & 463.0 & 308.2 & 204.0 & 133.0 & 78.0 & 34.0 & 0 & $\infty$ \\
+        \bottomrule
+      \end{tabular}
+    \end{table}
+
+    \begin{figure}[H]
+      \centering
+      \includegraphics[width=0.7\textwidth]{figures/图7.png}
+      \caption{欧姆表原表头电流$I$与被测电阻$R_x$的关系}
+    \end{figure}
+
+    如图7所示，取实测中值电阻$R_{\text{中}}=308.2\,\Omega$，调零后的原表头电流可表示为
+    \[
+      I=I_g\frac{R_{\text{中}}}{R_{\text{中}}+R_x},\qquad I_g=1.00\,\mathrm{mA}
+    \]
+
+    实验点与该模型曲线基本一致：$R_x=0$时满偏，$R_x=308.2\,\Omega$时半偏，$R_x\to\infty$时电流趋于零。
+    随$R_x$增大，曲线逐渐变平，说明相同电阻变化引起的电流变化减小，因此大阻值端刻度更密集，宜在中值附近读数。
+    此外，实验中，外接电阻大于$50000\,\Omega$时，表头读数已几乎为零。
+
+  \subsection{误差分析（10分）}
+
+    \subsubsection{改装电流表}
+    \begin{enumerate}
+      \item 表头参数与分流电阻的实际偏差会改变分流比；导线和接触电阻也会影响示值，应保证接线牢固。
+      \item 指针估读、视差及电源波动造成读数误差，应待指针稳定后正对刻度读数。
+      本次最大绝对示值误差为$0.05\,\mathrm{mA}$，最大引用误差为$1.0\%$。
+    \end{enumerate}
+
+    \subsubsection{改装电压表}
+    \begin{enumerate}
+      \item 表头等效内阻与串联电阻偏差影响电压换算；
+      $R_3$由理论值$953.6\,\Omega$微调至$993.6\,\Omega$，体现了实际校准的必要性。
+      \item 标准表误差、指针估读及电源波动影响比较结果。
+      本次已校准测点的最大引用误差为$1.0\%$，但未覆盖$5\,\mathrm{V}$满量程点。
+    \end{enumerate}
+
+    \subsubsection{改装欧姆表}
+    \begin{enumerate}
+      \item 电池内阻、导线及接触电阻未完全计入理论值，半偏估读也有误差，
+      使实测中值$308.2\,\Omega$与计算值$297.9\,\Omega$相差$3.46\%$。
+      \item 电池电压或接触状态变化会使零位漂移，应测前短接调零，换挡后重新调零，测量中保持调零电阻不变。
+      \item 大阻值端刻度密集，估读误差对应的电阻误差较大；宜选使指针接近半偏的挡位。
+    \end{enumerate}
+
+\section{实验探讨与思考题（10分）}
+
+  \subsection{实验探讨}
+  本次实验中，电流挡与电压挡测点的最大引用误差均为$1.0\%$，欧姆挡实测中值电阻为$308.2\,\Omega$。
+  改装并未改变表头的满偏电流，而是通过分流、分压建立新的读数对应关系。
+  理论电阻值只是初设值，实际操作时仍需校准；改装还会改变仪表内阻，使用时应注意其对被测电路的影响。
+
+  \subsection{思考题}
+
+    \subsubsection{为什么不能用万用表欧姆挡测量电源内阻？}
+    欧姆挡依靠表内电池向被测对象供电，电阻刻度建立在被测回路没有其他电源的条件下。
+    接入外部电源后，回路电流由两个电源共同决定，原电阻换算关系不再成立，还可能造成表头过流或反向偏转。
+    因此不能直接用欧姆挡测量带电电源的内阻，应采用适合电源内阻测量的专门方法。
+
+    \subsubsection{为什么不宜直接用欧姆表测量另一灵敏表头的内阻？}
+    欧姆表的测试电流可能超过被测表头的满偏电流，尤其在低阻挡或被测电阻很小时，容易使被测表头过载。
+    测量灵敏表头内阻应选用带限流保护的专门电路，并保证测试电流和极性符合表头要求。
+
+    \subsubsection{为什么欧姆挡的电流与被测电阻是非线性关系？}
+    短接调零后，总内阻保持不变，原表头电流满足
+    \[
+      I=I_g\frac{R_\Sigma}{R_\Sigma+R_x}
+    \]
+    
+    因此$I$随$R_x$增大而非线性减小。在$I=I_g/2$时有$R_x=R_\Sigma$，所以半偏点给出中值电阻。
+    小电阻时电流较大，指针靠近满偏端；相同电阻增量引起的电流变化较大，故刻度较稀疏。
+    大电阻时电流较小，指针靠近零电流端；相同电阻增量引起的电流变化较小，故刻度较密集，$R_x\to\infty$时$I\to0$。
+
+\vspace*{\fill} % 使下面内容在页面底部显示
+\noindent
+\begin{minipage}{\textwidth}
+  注意事项：
+
+  \begingroup
+    \setlength{\leftskip}{2em} % 1--4整体向右缩进两个汉字宽度
+    1. 用PDF格式上传“实验报告”，文件名：学生姓名+学号+实验名称+周次。
+
+    2. “实验报告”必须递交在“学在浙大”本课程内对应实验项目的“作业”模块内。
+
+    3. “实验报告”成绩必须在“浙江大学物理实验教学中心网站”-“选课系统”内查询。
+
+    4. 教学评价必须在“浙江大学物理实验教学中心网站”-“选课系统”内进行，学生必须进行教学评价，才能看到实验报告成绩，教学评价须在本次实验结束之后3天内进行。\par
+  \endgroup
+
+  \begin{center}
+    {\CJKfontspec[AutoFakeBold=2.5]{SimSun}\bfseries 浙江大学物理实验教学中心制}
+  \end{center}
+\end{minipage}
+
+\end{document}

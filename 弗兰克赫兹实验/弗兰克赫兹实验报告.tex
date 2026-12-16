@@ -1,0 +1,504 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{ctexart} % 设置文章类型，正文字号与纸张大小
+
+% 页面与正文常用宏包
+\usepackage[margin=2cm]{geometry} % 设置页面四周页边距
+\usepackage{graphicx}             % 插入图片
+\usepackage{amsmath}              % 提供cases、aligned等数学公式环境
+\usepackage{amssymb}              % 提供\therefore等扩展数学符号
+\usepackage{booktabs}             % 提供\toprule、\midrule、\bottomrule三线表命令
+\usepackage{longtable}            % 长表格，允许手动测量数据在各段之间自动换页
+\usepackage{float}                % 提供[H]固定图片、表格位置
+\usepackage{subcaption}           % 提供subfigure子图环境及子图标题
+\usepackage{wrapfig}              % 提供wrapfigure图文环绕环境
+\usepackage{fancyhdr}             % 自定义页眉和页脚
+\usepackage{hyperref}             % 生成超链接
+
+% 页眉页脚
+\pagestyle{fancy}                  % 启用fancyhdr定义的页面样式
+\fancyhf{}                         % 清空默认页眉和页脚
+\fancyfoot[C]{\thepage}            % 在页脚中央显示页码
+\renewcommand{\headrulewidth}{0pt} % 隐藏页眉横线
+\renewcommand{\footrulewidth}{0pt} % 隐藏页脚横线
+
+% 超链接
+\hypersetup{
+  colorlinks=true,                % 使用彩色文字链接，而非带边框的链接
+  linkcolor=red,                 % 目录、公式及图表交叉引用的颜色
+  filecolor=cyan,                 % 本地文件链接的颜色
+  urlcolor=blue,                  % 网址链接的颜色
+  pdftitle={弗兰克赫兹实验报告},     % 写入PDF文档属性的标题
+  bookmarksnumbered=true          % PDF书签显示章节编号
+}
+
+% 定义字号命令
+\newcommand{\chuhao}{\fontsize{42pt}{63pt}\selectfont}
+\newcommand{\xiaochu}{\fontsize{36pt}{54pt}\selectfont}
+\newcommand{\yihao}{\fontsize{26pt}{39pt}\selectfont}
+\newcommand{\xiaoyi}{\fontsize{24pt}{36pt}\selectfont}
+\newcommand{\erhao}{\fontsize{22pt}{33pt}\selectfont}
+\newcommand{\xiaoer}{\fontsize{18pt}{27pt}\selectfont}
+\newcommand{\sanhao}{\fontsize{16pt}{24pt}\selectfont}
+\newcommand{\xiaosan}{\fontsize{15pt}{22.5pt}\selectfont}
+\newcommand{\sihao}{\fontsize{14pt}{21pt}\selectfont}
+\newcommand{\xiaosi}{\fontsize{12pt}{18pt}\selectfont}
+\newcommand{\wuhao}{\fontsize{10.5pt}{15.75pt}\selectfont}
+\newcommand{\xiaowu}{\fontsize{9pt}{13.5pt}\selectfont}
+
+% 章节格式
+\ctexset{
+  section={
+    format={\CJKfontspec[AutoFakeBold=2.5]{KaiTi}\sanhao\bfseries}, % 一级标题使用三号加粗楷体
+    name={,、},                                                    % 在中文章节序号后添加顿号
+    number=\chinese{section},                                      % 一级标题编号使用“一、二、三”形式
+    aftername={}                                                   % 取消编号与标题文字之间的空格
+  },
+  subsection={
+    format={\CJKfontspec[AutoFakeBold=2.5]{KaiTi}\sihao\bfseries}, % 二级标题使用四号加粗楷体                                               
+  },
+  subsubsection={
+    format={\CJKfontspec[AutoFakeBold=2.5]{KaiTi}\xiaosi\bfseries}, % 三级标题使用小四加粗楷体
+  }
+}
+\begin{document}
+
+% 封面
+\thispagestyle{fancy} % 封面保留底部居中的页码
+\fancyfoot[C]{\thepage}
+\begin{center}
+  \CJKfontspec[AutoFakeBold=2.5]{KaiTi}\bfseries % 封面中文使用楷体并人工加粗，西文同时加粗
+  \vspace{0.8cm}
+  \includegraphics[width=8.2cm]{figures/head.png}
+
+  \vspace{0.2cm}
+  \xiaochu 
+    物理实验报告
+
+  \vspace{3.5cm}
+  \begin{minipage}{10.0cm}
+    \sanhao
+    \makebox[2.6cm][l]{实验名称：}
+    \underline{\makebox[7.0cm][c]{弗兰克赫兹实验}}\par\vspace{12pt}
+
+    \makebox[2.6cm][l]{实验桌号：}
+    \underline{\makebox[7.0cm][c]{1}}\par\vspace{12pt}
+
+    \makebox[2.6cm][l]{指导教师：}
+    \underline{\makebox[7.0cm][c]{史明}}
+  \end{minipage}
+
+  \vspace{3.5cm}
+  \begin{minipage}{10.0cm}
+    \sihao
+    \makebox[1.4cm][l]{班级：}
+    \underline{\makebox[8.0cm][c]{}}\par\vspace{10pt}
+
+    \makebox[1.4cm][l]{姓名：}
+    \underline{\makebox[8.0cm][c]{IllusoryRain}}\par\vspace{10pt}
+
+    \makebox[1.4cm][l]{学号：}
+    \underline{\makebox[8.0cm][c]{}}
+  \end{minipage}
+
+  \vspace{2.0cm}
+  \sihao
+    实验日期：
+    \underline{\makebox[0.7cm][c]{2026}}年
+    \underline{\makebox[0.7cm][c]{12}}月
+    \underline{\makebox[0.7cm][c]{2}}日
+    星期\underline{\makebox[0.7cm][c]{三}}上午
+
+  \vspace{0.7cm}
+  \sihao 
+    浙江大学物理实验教学中心
+\end{center}
+
+\newpage
+\xiaosi\songti\mdseries % 后续正文统一使用小四不加粗的宋体
+
+\section{预习报告（10分）}
+
+  \subsection{实验综述（5分）}
+  
+    \subsubsection{波尔原子模型}
+    \begin{enumerate}
+      \item 定态假设：电子只能在原子的特定轨道上运动，但并不辐射电磁波。
+      \item 跃迁假设：电子只能从一个轨道跃迁到另一个轨道，吸收或发射的能量是固定的，即$h\nu = E_m - E_n$
+      \item 轨道假设：在不同轨道上运动的电子能量是不同的。电子的能量是量子化的，不能处在不同轨道的能量之间。
+    \end{enumerate}
+
+    \begin{figure} [H]
+      \centering
+      \includegraphics[width=0.5\textwidth]{figures/图1.png}
+      \caption{波尔原子模型}
+    \end{figure}
+
+    \subsubsection{弗兰克-赫兹管原理}
+
+    \begin{figure}[H]
+      \centering
+      \begin{minipage}{0.4\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/图2.png}
+        \caption{弗兰克-赫兹管结构}
+      \end{minipage}
+      \hfill
+      \begin{minipage}{0.4\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/图3.png}
+        \caption{电压电流图}
+      \end{minipage}
+    \end{figure}
+
+    本实验采用双栅充氩四极管。灯丝电压$U_{F1F2}$使阴极发射热电子，第一栅极电压$U_{G1K}$减小空间电荷的影响，
+    加速电压$U_{G2K}$使电子获得动能；拒斥电压$U_{G2A}$阻挡低能电子，阳极电流$I_A$由微电流仪测量。
+
+    随$U_{G2K}$增大，电子先与氩原子发生弹性碰撞，$I_A$逐渐增大；
+    达到激发能后，电子经非弹性碰撞损失能量，难以克服拒斥电压，$I_A$下降。
+    继续加压，上述过程重复，形成周期性峰谷，相邻峰（谷）的电压间距近似等于氩原子的第一激发电势$U_0$，激发能为$eU_0$。
+
+    \subsubsection{实验内容}
+    \begin{enumerate}
+      \item 测量氩原子的第一激发电势
+      \item $\text{测量 } I_A - U_{G2K} \text{ 曲线}$
+    \end{enumerate} 
+
+  \subsection{实验重点（3分）}
+  \begin{enumerate}
+    \item 加深对“量子化”概念的认识
+    \item 学习关于原子碰撞激发和测量的方法
+    \item 测量氩原子的第一激发电势
+  \end{enumerate}
+
+  \subsection{实验难点（2分）}
+  \begin{enumerate}
+    \item 合理调节各电压，获得清晰、稳定的伏安曲线。
+    \item 准确读取各峰（谷）对应的加速电压。
+    \item 利用峰（谷）间距求第一激发电势，并分析测量误差。
+  \end{enumerate}
+
+\section{实验操作与原始数据（50分）}
+% 填写自己的实验数据图
+
+\section{结果与分析（30分）}
+
+  \subsection{数据处理与结果（20分）}
+  本次实验采用的弗兰克赫兹仪器参数为：灯丝电压$U_{F1F2}=3.75\,\mathrm{V}$，
+  第一栅极电压$U_{G1K}=1.25\,\mathrm{V}$，拒斥电压$U_{G2A}=2.51\,\mathrm{V}$。
+  实验分为自动测量和手动测量两部分，只改变第二栅极电压$U_{G2K}$，数据如下。
+ 
+    \subsubsection{自动测量}
+    \begin{table}[H]
+      \centering
+      \caption{第一组自动测量数据}
+      \begin{tabular}{cccccccc}
+        \toprule
+        峰值序号$n$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+        \midrule
+        $U_{\mathrm{G2K}}/\mathrm{V}$ & 16.3 & 27.2 & 38.8 & 49.6 & 62.7 & 74.1 & 88.1 \\
+        \bottomrule
+      \end{tabular}
+    \end{table}
+
+    \begin{table}[H]
+      \centering
+      \caption{第二组自动测量数据}
+      \begin{tabular}{cccccccc}
+        \toprule
+        峰值序号$n$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+        \midrule
+        $U_{\mathrm{G2K}}/\mathrm{V}$ & 16.3 & 27.5 & 38.5 & 49.4 & 61.8 & 74.5 & 87.3 \\
+        \bottomrule
+      \end{tabular}
+    \end{table}
+
+    \begin{figure}[H]
+      \centering
+      \begin{minipage}{0.4\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/图5.png}
+        \caption{第一次测量示波器图像}
+      \end{minipage}
+      \hfill
+      \begin{minipage}{0.4\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/图6.png}
+        \caption{第二次测量示波器图像}
+      \end{minipage}
+    \end{figure}
+
+    本实验采用电子碰撞激发，因此将两个亚稳态对应激发电位的平均值近似取为$U_0=11.60\,\mathrm{V}$，
+    作为相对误差计算的理论参考值。
+    以峰值序号$n$为自变量、峰值电压$U_n$为因变量，设$U_n=kn+b$，其中斜率$k$即由相邻峰的平均间隔确定的激发电位。
+    对每组$N=7$个峰，按最小二乘法的求和公式计算：
+    \begin{equation*}
+      k=\frac{N\sum nU_n-(\sum n)(\sum U_n)}
+      {N\sum n^2-(\sum n)^2},\qquad
+      b=\frac{\sum U_n-k\sum n}{N}
+      \label{eq:peak-fit}
+    \end{equation*}
+    
+    两组均有$\sum n=28$、$\sum n^2=140$，故分母为$7\times140-28^2=196$。各组电压的求和结果为：
+    \begin{equation*}
+      \begin{array}{c|c@{\qquad}c}
+        & \sum U_n/\mathrm{V} & \sum nU_n/\mathrm{V} \\
+        \text{第一组} & 356.80 & 1760.30 \\
+        \text{第二组} & 355.30 & 1751.50
+      \end{array}
+    \end{equation*}
+    
+    将求和结果代入上述最小二乘公式，得到
+    \begin{align*}
+      k_1&=\frac{7\times1760.30-28\times356.80}{196}
+          =11.90\,\mathrm{V}, &
+      b_1&=\frac{356.80-28k_1}{7}=3.39\,\mathrm{V},\\
+      k_2&=\frac{7\times1751.50-28\times355.30}{196}
+          =11.80\,\mathrm{V}, &
+      b_2&=\frac{355.30-28k_2}{7}=3.57\,\mathrm{V}
+    \end{align*}
+
+    因而两组拟合直线分别为
+    \begin{equation*}
+      U_n^{(1)}=(11.90n+3.39)\,\mathrm{V},\qquad
+      U_n^{(2)}=(11.80n+3.57)\,\mathrm{V}
+    \end{equation*}
+
+    将两组斜率$k_1,k_2$作为两次激发电位的测量值，取平均得
+    \begin{equation*}
+      \overline{U}_{\mathrm{auto}}=\bar{k}
+      =\frac{k_1+k_2}{2}=11.85\,\mathrm{V}
+    \end{equation*}
+
+    由两次测量值计算均值的A类标准不确定度（$m=2$）：
+    \begin{equation*}
+      u_A(\bar{k})=\sqrt{\frac{\sum_{j=1}^{m}(k_j-\bar{k})^2}{m(m-1)}}
+      =\sqrt{\frac{(k_1-\bar{k})^2+(k_2-\bar{k})^2}{2(2-1)}}
+      =0.05\,\mathrm{V}
+    \end{equation*}
+
+    最终测量结果和相对误差为
+    \begin{equation*}
+      \boxed{\overline{U}_{\mathrm{auto}}=(11.85\pm0.05)\,\mathrm{V}},\qquad
+      \delta_{\mathrm{auto}}
+      =\frac{|\bar{k}-U_0|}{U_0}\times100\%=\boxed{2.12\%}
+    \end{equation*}
+   
+    两组数据及公式拟合结果见下图。
+    \begin{figure}[H]
+      \centering
+      \includegraphics[width=0.9\textwidth]{figures/图7.png}
+      \caption{两组自动测量的峰位拟合及激发电位计算结果}
+    \end{figure}
+
+    \subsubsection{手动测量}
+    根据自动测量确定的峰位，手动测量从$0\,\mathrm{V}$扫描至$100\,\mathrm{V}$，各峰位$\pm2\,\mathrm{V}$范围内以$0.5\,\mathrm{V}$为步长，其余区间以$1\,\mathrm{V}$为步长。
+
+    \begingroup
+    \normalsize
+    \setlength{\tabcolsep}{4pt}
+    \setlength{\LTpre}{0pt}
+    \setlength{\LTpost}{10pt}
+    \begin{longtable}{@{}c@{}}
+      \caption{手动测量数据} \\
+      \endfirsthead
+      \endhead
+      \endfoot
+      \endlastfoot
+      \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ccccccccccc}
+        \toprule
+        $U_{\mathrm{G2K}}/\mathrm{V}$ & 1.0 & 2.0 & 3.0 & 4.0 & 5.0 & 6.0 & 7.0 & 8.0 & 9.0 & 10.0 \\
+        \midrule
+        $I_{\mathrm{A}}/(10^{-9}\,\mathrm{A})$ & 0 & 0 & 7 & 70 & 189 & 296 & 359 & 388 & 405 & 417 \\
+        \bottomrule
+      \end{tabular*} \\[2pt]
+      \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ccccccccccc}
+        \toprule
+        $U_{\mathrm{G2K}}/\mathrm{V}$ & 11.0 & 12.0 & 13.0 & 14.0 & 15.0 & 15.5 & 16.0 & 16.5 & 17.0 & 17.5 \\
+        \midrule
+        $I_{\mathrm{A}}/(10^{-9}\,\mathrm{A})$ & 425 & 435 & 444 & 453 & 461 & 464 & 467 & 468 & 468 & 464 \\
+        \bottomrule
+      \end{tabular*} \\[2pt]
+      \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ccccccccccc}
+        \toprule
+        $U_{\mathrm{G2K}}/\mathrm{V}$ & 18.0 & 19.0 & 20.0 & 21.0 & 22.0 & 23.0 & 24.0 & 25.0 & 26.0 & 26.5 \\
+        \midrule
+        $I_{\mathrm{A}}/(10^{-9}\,\mathrm{A})$ & 455 & 433 & 407 & 419 & 452 & 480 & 518 & 547 & 566 & 567 \\
+        \bottomrule
+      \end{tabular*} \\[2pt]
+      \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ccccccccccc}
+        \toprule
+        $U_{\mathrm{G2K}}/\mathrm{V}$ & 27.0 & 27.5 & 28.0 & 28.5 & 29.0 & 30.0 & 31.0 & 32.0 & 33.0 & 34.0 \\
+        \midrule
+        $I_{\mathrm{A}}/(10^{-9}\,\mathrm{A})$ & 573 & 576 & 577 & 573 & 557 & 513 & 453 & 449 & 495 & 552 \\
+        \bottomrule
+      \end{tabular*} \\[2pt]
+      \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ccccccccccc}
+        \toprule
+        $U_{\mathrm{G2K}}/\mathrm{V}$ & 35.0 & 36.0 & 37.0 & 37.5 & 38.0 & 38.5 & 39.0 & 39.5 & 40.0 & 41.0 \\
+        \midrule
+        $I_{\mathrm{A}}/(10^{-9}\,\mathrm{A})$ & 610 & 644 & 679 & 689 & 696 & 696 & 695 & 692 & 682 & 625 \\
+        \bottomrule
+      \end{tabular*} \\[2pt]
+      \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ccccccccccc}
+        \toprule
+        $U_{\mathrm{G2K}}/\mathrm{V}$ & 42.0 & 43.0 & 44.0 & 45.0 & 46.0 & 47.0 & 48.0 & 48.5 & 49.0 & 49.5 \\
+        \midrule
+        $I_{\mathrm{A}}/(10^{-9}\,\mathrm{A})$ & 541 & 474 & 500 & 573 & 672 & 727 & 786 & 802 & 812 & 818 \\
+        \bottomrule
+      \end{tabular*} \\[2pt]
+      \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ccccccccccc}
+        \toprule
+        $U_{\mathrm{G2K}}/\mathrm{V}$ & 50.0 & 50.5 & 51.0 & 52.0 & 53.0 & 54.0 & 55.0 & 56.0 & 57.0 & 58.0 \\
+        \midrule
+        $I_{\mathrm{A}}/(10^{-9}\,\mathrm{A})$ & 820 & 820 & 819 & 788 & 722 & 618 & 580 & 629 & 725 & 811 \\
+        \bottomrule
+      \end{tabular*} \\[2pt]
+      \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ccccccccccc}
+        \toprule
+        $U_{\mathrm{G2K}}/\mathrm{V}$ & 59.0 & 60.0 & 60.5 & 61.0 & 61.5 & 62.0 & 62.5 & 63.0 & 64.0 & 65.0 \\
+        \midrule
+        $I_{\mathrm{A}}/(10^{-9}\,\mathrm{A})$ & 892 & 934 & 951 & 964 & 968 & 970 & 968 & 960 & 923 & 849 \\
+        \bottomrule
+      \end{tabular*} \\[2pt]
+      \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ccccccccccc}
+        \toprule
+        $U_{\mathrm{G2K}}/\mathrm{V}$ & 66.0 & 67.0 & 68.0 & 69.0 & 70.0 & 71.0 & 72.0 & 73.0 & 73.5 & 74.0 \\
+        \midrule
+        $I_{\mathrm{A}}/(10^{-9}\,\mathrm{A})$ & 755 & 729 & 753 & 828 & 926 & 1008 & 1067 & 1112 & 1126 & 1138 \\
+        \bottomrule
+      \end{tabular*} \\[2pt]
+      \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ccccccccccc}
+        \toprule
+        $U_{\mathrm{G2K}}/\mathrm{V}$ & 74.5 & 75.0 & 75.5 & 76.0 & 77.0 & 78.0 & 79.0 & 80.0 & 81.0 & 82.0 \\
+        \midrule
+        $I_{\mathrm{A}}/(10^{-9}\,\mathrm{A})$ & 1143 & 1140 & 1133 & 1120 & 1047 & 971 & 930 & 948 & 992 & 1083 \\
+        \bottomrule
+      \end{tabular*} \\[2pt]
+      \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ccccccccccc}
+        \toprule
+        $U_{\mathrm{G2K}}/\mathrm{V}$ & 83.0 & 84.0 & 85.0 & 86.0 & 87.0 & 87.5 & 88.0 & 88.5 & 89.0 & 89.5 \\
+        \midrule
+        $I_{\mathrm{A}}/(10^{-9}\,\mathrm{A})$ & 1196 & 1259 & 1323 & 1372 & 1396 & 1397 & 1393 & 1379 & 1357 & 1333 \\
+        \bottomrule
+      \end{tabular*} \\[2pt]
+      \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}cccccccccccc}
+        \toprule
+        $U_{\mathrm{G2K}}/\mathrm{V}$ & 90.0 & 91.0 & 92.0 & 93.0 & 94.0 & 95.0 & 96.0 & 97.0 & 98.0 & 99.0 & 100.0 \\
+        \midrule
+        $I_{\mathrm{A}}/(10^{-9}\,\mathrm{A})$ & 1313 & 1273 & 1274 & 1304 & 1361 & 1433 & 1516 & 1601 & 1679 & 1737 & 1779 \\
+        \bottomrule
+      \end{tabular*} \\
+    \end{longtable}
+    \endgroup
+
+    将表中的全部测量点按电压顺序描点并用线连接，得到图8，并在各个完整峰附近读取最大电流对应的电压。
+    
+    \begin{figure}[H]
+      \centering
+      \includegraphics[width=0.9\textwidth]{figures/图8.png}
+      \caption{手动测量电流与电压的描点连线及七个峰位}
+    \end{figure}
+
+    \begin{table}[H]
+      \centering
+      \caption{从手动测量曲线读取的七个峰值}
+      \begingroup
+      \small
+      \setlength{\tabcolsep}{5pt}
+      \begin{tabular}{cccccccc}
+        \toprule
+        峰值序号$n$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+        \midrule
+        峰位$U_n/\mathrm{V}$ & 16.75 & 28.00 & 38.25 & 50.25 & 62.00 & 74.50 & 87.50 \\
+        峰值电流$/\mathrm{nA}$ & 468 & 577 & 696 & 820 & 970 & 1143 & 1397 \\
+        \bottomrule
+      \end{tabular}
+      \endgroup
+    \end{table}
+
+    对这7个峰位同样采用最小二乘公式计算，求和得到
+    \begin{equation*}
+      \sum n=28,\quad \sum n^2=140,\quad
+      \sum U_n=357.25\,\mathrm{V},\quad
+      \sum nU_n=1758.00\,\mathrm{V}
+    \end{equation*}
+
+    代入斜率和截距公式得
+    \begin{align*}
+      k_{\mathrm{manual}}
+        &=\frac{7\times1758.00-28\times357.25}{7\times140-28^2}
+        =11.75\,\mathrm{V},\\
+      b_{\mathrm{manual}}
+        &=\frac{357.25-28k_{\mathrm{manual}}}{7}
+        =4.04\,\mathrm{V}
+    \end{align*}
+
+    因而拟合直线为$U_n=(11.75n+4.04)\,\mathrm{V}$，手动测量得到的激发电位为
+    \begin{equation*}
+      \boxed{U_{\mathrm{manual}}=k_{\mathrm{manual}}=11.75\,\mathrm{V}}
+    \end{equation*}
+
+    仍以$U_0=11.60\,\mathrm{V}$为理论参考值，使用未舍入的斜率计算相对误差：
+    \begin{equation*}
+      \delta_{\mathrm{manual}}
+      =\frac{|k_{\mathrm{manual}}-U_0|}{U_0}\times100\%
+      =\boxed{1.29\%}
+    \end{equation*}
+
+    手动测量的峰位与拟合直线见下图。
+    \begin{figure}[H]
+      \centering
+      \includegraphics[width=0.75\textwidth]{figures/图9.png}
+      \caption{手动测量七个峰位的线性拟合及相对误差}
+    \end{figure}
+
+  \subsection{误差分析（10分）}
+    \begin{enumerate}
+      \item 峰位读取误差：电压采样间隔有限，部分峰顶较平坦，自动读峰和手动取峰顶中点均会产生偏差。
+      \item 读数波动：电源及灯丝温度不稳定，或调压后未待读数稳定，都会引起电流波动，影响峰位判断。
+      \item 仪器误差：电压表的分辨率与校准偏差影响峰间距；恒定接触电势差主要改变拟合截距，对斜率影响较小。
+      \item 非理想碰撞：电子初动能分散及氩原子相近激发通道的共同作用，使峰间距不完全相等。
+    \end{enumerate}
+
+\section{实验探讨与思考题（10分）}
+
+  \subsection{实验探讨}
+  本次实验先进行了自动测量，从而确定各峰的大致位置，方便在手动测量时于峰附近加密采样，兼顾效率和精度。
+  调压应缓慢、耐心，并尽量沿同一方向进行，避免反复回调。
+  每次调节后应待读数稳定；若仍有波动，应统一读数方式，避免随意选取极值造成偏差。
+
+  \subsection{思考题}
+
+    \subsubsection{第一激发电位的物理意义是什么？}
+    第一激发电位是使原子从基态跃迁到最低激发态所需的最小能量与元电荷之比，满足$eU_0=E_1-E_0$。
+    电子经相应电势差加速后，可通过非弹性碰撞将能量传给原子，使其激发。
+    实验中电流峰谷周期性出现，相邻峰的电压间隔可用于估计激发电位，体现原子能级的分立性。
+
+    \subsubsection{温度对弗兰克赫兹管的\texorpdfstring{$U-I$}{U-I}曲线有什么影响？}
+    本实验采用充氩管，灯丝温度主要影响阴极热电子发射。
+    温度过低时，发射电子数少，阳极电流减小，峰谷起伏较弱，容易被读数波动掩盖，严重时难以辨认。
+    温度过高时，电子发射过强，阴极附近空间电荷积累，改变局部电场；
+    电子初动能分布也变宽，使电流峰谷展宽、对比度下降，峰位读取误差增大。
+
+\vspace*{\fill} % 使下面内容在页面底部显示
+\noindent
+\begin{minipage}{\textwidth}
+  注意事项：
+
+  \begingroup
+    \setlength{\leftskip}{2em} % 1--4整体向右缩进两个汉字宽度
+    1. 用PDF格式上传“实验报告”，文件名：学生姓名+学号+实验名称+周次。
+
+    2. “实验报告”必须递交在“学在浙大”本课程内对应实验项目的“作业”模块内。
+
+    3. “实验报告”成绩必须在“浙江大学物理实验教学中心网站”-“选课系统”内查询。
+
+    4. 教学评价必须在“浙江大学物理实验教学中心网站”-“选课系统”内进行，学生必须进行教学评价，才能看到实验报告成绩，教学评价须在本次实验结束之后3天内进行。\par
+  \endgroup
+
+  \begin{center}
+    {\CJKfontspec[AutoFakeBold=2.5]{SimSun}\bfseries 浙江大学物理实验教学中心制}
+  \end{center}
+\end{minipage}
+
+\end{document}

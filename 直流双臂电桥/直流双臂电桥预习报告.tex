@@ -1,0 +1,231 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{ctexart} % 设置文章类型，正文字号与纸张大小
+
+% 页面与正文常用宏包
+\usepackage[margin=2cm]{geometry} % 设置页面四周页边距
+\usepackage{graphicx}             % 插入图片
+\usepackage{amsmath}              % 提供cases、aligned等数学公式环境
+\usepackage{amssymb}              % 提供\therefore等扩展数学符号
+\usepackage{booktabs}             % 提供\toprule、\midrule、\bottomrule三线表命令
+\usepackage{float}                % 提供[H]固定图片、表格位置
+\usepackage{subcaption}           % 提供subfigure子图环境及子图标题
+\usepackage{wrapfig}              % 提供wrapfigure图文环绕环境
+\usepackage{fancyhdr}             % 自定义页眉和页脚
+\usepackage{hyperref}             % 生成超链接
+\usepackage{needspace}            % 避免标题与正文被分页拆开
+
+% 页眉页脚
+\pagestyle{fancy}                  % 启用fancyhdr定义的页面样式
+\fancyhf{}                         % 清空默认页眉和页脚
+\fancyfoot[C]{\thepage}            % 在页脚中央显示页码
+\renewcommand{\headrulewidth}{0pt} % 隐藏页眉横线
+\renewcommand{\footrulewidth}{0pt} % 隐藏页脚横线
+
+% 超链接
+\hypersetup{
+  colorlinks=true,                % 使用彩色文字链接，而非带边框的链接
+  linkcolor=red,                 % 目录、公式及图表交叉引用的颜色
+  filecolor=cyan,                 % 本地文件链接的颜色
+  urlcolor=blue,                  % 网址链接的颜色
+  pdftitle={直流双臂电桥预习报告},     % 写入PDF文档属性的标题
+  bookmarksnumbered=true          % PDF书签显示章节编号
+}
+
+% 定义字号命令
+\newcommand{\chuhao}{\fontsize{42pt}{63pt}\selectfont}
+\newcommand{\xiaochu}{\fontsize{36pt}{54pt}\selectfont}
+\newcommand{\yihao}{\fontsize{26pt}{39pt}\selectfont}
+\newcommand{\xiaoyi}{\fontsize{24pt}{36pt}\selectfont}
+\newcommand{\erhao}{\fontsize{22pt}{33pt}\selectfont}
+\newcommand{\xiaoer}{\fontsize{18pt}{27pt}\selectfont}
+\newcommand{\sanhao}{\fontsize{16pt}{24pt}\selectfont}
+\newcommand{\xiaosan}{\fontsize{15pt}{22.5pt}\selectfont}
+\newcommand{\sihao}{\fontsize{14pt}{21pt}\selectfont}
+\newcommand{\xiaosi}{\fontsize{12pt}{18pt}\selectfont}
+\newcommand{\wuhao}{\fontsize{10.5pt}{15.75pt}\selectfont}
+\newcommand{\xiaowu}{\fontsize{9pt}{13.5pt}\selectfont}
+
+% 章节格式
+\ctexset{
+  section={
+    format={\CJKfontspec[AutoFakeBold=2.5]{KaiTi}\sanhao\bfseries}, % 一级标题使用三号加粗楷体
+    name={,、},                                                    % 在中文章节序号后添加顿号
+    number=\chinese{section},                                      % 一级标题编号使用“一、二、三”形式
+    aftername={}                                                   % 取消编号与标题文字之间的空格
+  },
+  subsection={
+    format={\CJKfontspec[AutoFakeBold=2.5]{KaiTi}\sihao\bfseries}, % 二级标题使用四号加粗楷体
+  },
+  subsubsection={
+    format={\CJKfontspec[AutoFakeBold=2.5]{KaiTi}\xiaosi\bfseries}, % 三级标题使用小四加粗楷体
+  }
+}
+
+\begin{document}
+
+% 封面
+\thispagestyle{fancy} % 封面保留底部居中的页码
+\fancyfoot[C]{\thepage}
+\begin{center}
+  \CJKfontspec[AutoFakeBold=2.5]{KaiTi}\bfseries % 封面中文使用楷体并人工加粗，西文同时加粗
+  \vspace*{2.0cm}
+  \xiaochu 
+    物理实验预习报告
+
+  \vspace{3.8cm}
+  \begin{minipage}{10.0cm}
+    \sanhao
+    \makebox[2.6cm][l]{实验名称：}
+    \underline{\makebox[7.0cm][c]{直流双臂电桥}}\par\vspace{12pt}
+
+    \makebox[2.6cm][l]{指导老师：}
+    \underline{\makebox[7.0cm][c]{王立刚}}\par\vspace{12pt}
+  \end{minipage}
+
+  \vspace{3.8cm}
+  \begin{minipage}{10.0cm}
+    \sihao
+    \makebox[1.4cm][l]{班级：}
+    \underline{\makebox[8.0cm][c]{信工2503}}\par\vspace{10pt}
+
+    \makebox[1.4cm][l]{姓名：}
+    \underline{\makebox[8.0cm][c]{陈源}}\par\vspace{10pt}
+
+    \makebox[1.4cm][l]{学号：}
+    \underline{\makebox[8.0cm][c]{3250103617}}
+  \end{minipage}
+
+  \vspace{1.8cm}
+  \sihao
+    实验日期：
+    \underline{\makebox[0.7cm][c]{2026}}年
+    \underline{\makebox[0.7cm][c]{12}}月
+    \underline{\makebox[0.7cm][c]{16}}日
+    星期\underline{\makebox[0.7cm][c]{三}}上午
+
+  \vspace{0.7cm}
+  \sihao 
+    浙江大学物理实验教学中心
+\end{center}
+
+\newpage
+\xiaosi\songti\mdseries % 后续正文统一使用小四不加粗的宋体
+
+\section{预习报告（10分）}
+
+  \subsection{实验综述（5分）}
+
+    \subsubsection{接触电阻与导线电阻的影响}
+    测量低电阻时，接触电阻与导线电阻不能忽略。两端法中，测量电流同时通过$R_x$及附加电阻$r_1$、$r_2$，故
+    \[
+      R_{\text{测}}=\frac{U}{I}=R_x+r_1+r_2,\qquad
+      \frac{\Delta R}{R_x}=\frac{r_1+r_2}{R_x}
+    \]
+
+    $R_x$越小，相对误差越大；因此应采用四端接入法分离供电与电位测量回路，而非仅靠重复测量减小误差。
+
+    \begin{figure}[H]
+      \centering
+      \includegraphics[width=0.5\linewidth]{figures/图1.png}
+      \caption{接触电阻示意图}
+    \end{figure}
+
+    
+    \subsubsection{四端接入法减小误差}
+    四端接入法将电流接头$C_1'$、$C_2'$与电位接头$P_1'$、$P_2'$分开，
+    $R_x$为两电位接头之间的电阻。电流接头通入$I_x$，电位接头测量该段电压；理想情况下电位回路不取电流，故
+    \[
+      U_{P_1'P_2'}=I_xR_x,\qquad R_x=\frac{U_{P_1'P_2'}}{I_x}
+    \]
+
+    $r_1$、$r_2$上的压降不计入测量电压；电位引线的附加压降约为$I_p(r_3+r_4)$，
+    可通过减小电位回路电流$I_p$来抑制。
+
+    \begin{figure}[H]
+      \centering
+      \includegraphics[width=0.5\linewidth]{figures/图2.png}
+      \caption{四端接入法示意图}
+    \end{figure}
+
+    \subsubsection{双臂电桥原理}
+    双臂电桥增加一组比率臂$R_3$、$R_4$，将$R_x$与标准电阻$R_s$按四端方式接入。
+    忽略电位引线电阻，平衡时$I_G=0$，$B$、$D$等电位。
+    按图2的电流方向，由回路电压关系得
+    \[
+      \frac{R_1}{R_2}=\frac{I_3R_x+I_2R_3}{I_3R_s+I_2R_4},\qquad
+      \frac{I_2}{I_3}=\frac{r}{r+R_3+R_4}
+    \]
+
+    令$m=R_1/R_2$，消去电流可得
+    \[
+      R_x=mR_s+\frac{rR_4}{r+R_3+R_4}
+      \left(m-\frac{R_3}{R_4}\right)
+    \]
+
+    当$R_1/R_2=R_3/R_4$时，修正项消失，即$R_x=(R_1/R_2)R_s$。
+    实际取$R_3$、$R_4>10\,\Omega$，并用$r<0.001\,\Omega$的粗导线连接$R_x$与$R_s$，以抑制比率臂不匹配及附加电阻的影响。
+
+    \begin{figure}[H]
+      \centering
+      \includegraphics[width=0.6\linewidth]{figures/图3.png}
+      \caption{双臂电桥原理图}
+    \end{figure}
+
+    \subsubsection{金属电阻与温度系数}
+    温度变化不大时，金属电阻可作线性近似：
+    \[
+      R_t\approx R_0+\left.\frac{\mathrm{d}R}{\mathrm{d}t}\right|_{t=0}t
+      =R_0(1+\alpha t),\qquad
+      \alpha=\frac{1}{R_0}\left.\frac{\mathrm{d}R}{\mathrm{d}t}\right|_{t=0}
+    \]
+
+    其中$t$以摄氏度计，$R_0$为$0\,{}^\circ\mathrm{C}$时的电阻，$\alpha$的单位为$\mathrm{K}^{-1}$。
+    两组温阻数据消去$R_0$后，有
+    \[
+      \alpha=\frac{R_{t_2}-R_{t_1}}{R_{t_1}t_2-R_{t_2}t_1}
+    \]
+
+    实验中宜用多点数据拟合$R_t=kt+b$，由$k=\alpha R_0$、$b=R_0$得$\alpha=k/b$。
+    读数前须达到热平衡，并控制电流，避免焦耳热引起温度偏差。
+
+    \begin{figure}[H]
+      \centering
+      \includegraphics[width=0.5\linewidth]{figures/图4.png}
+      \caption{金属电阻与温度系数关系图}
+    \end{figure}
+
+  \subsection{实验重点（3分）}
+  \begin{enumerate}
+    \item 掌握双臂电桥测量低电阻的原理和使用方法
+    \item 了解单臂电桥与双臂电桥的关系和区别
+  \end{enumerate}
+
+  \subsection{实验难点（2分）}
+  \begin{enumerate}
+    \item 正确区分电流接头与电位接头，按四端接入法接线以减小附加电阻影响。
+    \item 选择合适倍率，由低到高提高灵敏度，配合粗、细调使电桥平衡。
+    \item 准确记录温度与对应电阻，利用温阻数据或拟合曲线求温度系数。
+  \end{enumerate}
+
+\vspace*{\fill} % 使下面内容在页面底部显示
+\noindent
+\begin{minipage}{\textwidth}
+  注意事项：
+
+  \begingroup
+    \setlength{\leftskip}{2em} % 1--4整体向右缩进两个汉字宽度
+    1. 用PDF格式上传“实验报告”，文件名：学生姓名+学号+实验名称+周次。
+
+    2. “实验报告”必须递交在“学在浙大”本课程内对应实验项目的“作业”模块内。
+
+    3. “实验报告”成绩必须在“浙江大学物理实验教学中心网站”-“选课系统”内查询。
+
+    4. 教学评价必须在“浙江大学物理实验教学中心网站”-“选课系统”内进行，学生必须进行教学评价，才能看到实验报告成绩，教学评价须在本次实验结束之后3天内进行。\par
+  \endgroup
+
+  \begin{center}
+    {\CJKfontspec[AutoFakeBold=2.5]{SimSun}\bfseries 浙江大学物理实验教学中心制}
+  \end{center}
+\end{minipage}
+
+\end{document}
