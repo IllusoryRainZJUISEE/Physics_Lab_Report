@@ -1,0 +1,377 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{ctexart} % 设置文章类型，正文字号与纸张大小
+
+% 页面与正文常用宏包
+\usepackage[margin=2cm]{geometry} % 设置页面四周页边距
+\usepackage{graphicx}             % 插入图片
+\usepackage{amsmath}              % 提供cases、aligned等数学公式环境
+\usepackage{amssymb}              % 提供\therefore等扩展数学符号
+\usepackage{booktabs}             % 提供\toprule、\midrule、\bottomrule三线表命令
+\usepackage{float}                % 提供[H]固定图片、表格位置
+\usepackage{subcaption}           % 提供subfigure子图环境及子图标题
+\usepackage{wrapfig}              % 提供wrapfigure图文环绕环境
+\usepackage{fancyhdr}             % 自定义页眉和页脚
+\usepackage{hyperref}             % 生成超链接
+
+% 页眉页脚
+\pagestyle{fancy}                  % 启用fancyhdr定义的页面样式
+\fancyhf{}                         % 清空默认页眉和页脚
+\fancyfoot[C]{\thepage}            % 在页脚中央显示页码
+\renewcommand{\headrulewidth}{0pt} % 隐藏页眉横线
+\renewcommand{\footrulewidth}{0pt} % 隐藏页脚横线
+
+% 超链接
+\hypersetup{
+  colorlinks=true,                % 使用彩色文字链接，而非带边框的链接
+  linkcolor=red,                 % 目录、公式及图表交叉引用的颜色
+  filecolor=cyan,                 % 本地文件链接的颜色
+  urlcolor=blue,                  % 网址链接的颜色
+  pdftitle={直流电桥的应用报告},     % 写入PDF文档属性的标题
+  bookmarksnumbered=true          % PDF书签显示章节编号
+}
+
+% 定义字号命令
+\newcommand{\chuhao}{\fontsize{42pt}{63pt}\selectfont}
+\newcommand{\xiaochu}{\fontsize{36pt}{54pt}\selectfont}
+\newcommand{\yihao}{\fontsize{26pt}{39pt}\selectfont}
+\newcommand{\xiaoyi}{\fontsize{24pt}{36pt}\selectfont}
+\newcommand{\erhao}{\fontsize{22pt}{33pt}\selectfont}
+\newcommand{\xiaoer}{\fontsize{18pt}{27pt}\selectfont}
+\newcommand{\sanhao}{\fontsize{16pt}{24pt}\selectfont}
+\newcommand{\xiaosan}{\fontsize{15pt}{22.5pt}\selectfont}
+\newcommand{\sihao}{\fontsize{14pt}{21pt}\selectfont}
+\newcommand{\xiaosi}{\fontsize{12pt}{18pt}\selectfont}
+\newcommand{\wuhao}{\fontsize{10.5pt}{15.75pt}\selectfont}
+\newcommand{\xiaowu}{\fontsize{9pt}{13.5pt}\selectfont}
+
+% 章节格式
+\ctexset{
+  section={
+    format={\CJKfontspec[AutoFakeBold=2.5]{KaiTi}\sanhao\bfseries}, % 一级标题使用三号加粗楷体
+    name={,、},                                                    % 在中文章节序号后添加顿号
+    number=\chinese{section},                                      % 一级标题编号使用“一、二、三”形式
+    aftername={}                                                   % 取消编号与标题文字之间的空格
+  },
+  subsection={
+    format={\CJKfontspec[AutoFakeBold=2.5]{KaiTi}\sihao\bfseries}, % 二级标题使用四号加粗楷体                                               
+  },
+  subsubsection={
+    format={\CJKfontspec[AutoFakeBold=2.5]{KaiTi}\xiaosi\bfseries}, % 三级标题使用小四加粗楷体
+  }
+}
+
+\begin{document}
+
+% 封面
+\thispagestyle{fancy} % 封面保留底部居中的页码
+\fancyfoot[C]{\thepage}
+\begin{center}
+  \CJKfontspec[AutoFakeBold=2.5]{KaiTi}\bfseries % 封面中文使用楷体并人工加粗，西文同时加粗
+  \vspace{0.8cm}
+  \includegraphics[width=8.2cm]{figures/head.png}
+
+  \vspace{0.2cm}
+  \xiaochu 
+    物理实验报告
+
+  \vspace{3.5cm}
+  \begin{minipage}{10.0cm}
+    \sanhao
+    \makebox[2.6cm][l]{实验名称：}
+    \underline{\makebox[7.0cm][c]{直流电桥的应用}}\par\vspace{12pt}
+
+    \makebox[2.6cm][l]{实验桌号：}
+    \underline{\makebox[7.0cm][c]{15}}\par\vspace{12pt}
+
+    \makebox[2.6cm][l]{指导教师：}
+    \underline{\makebox[7.0cm][c]{王立刚}}
+  \end{minipage}
+
+  \vspace{3.5cm}
+  \begin{minipage}{10.0cm}
+    \sihao
+    \makebox[1.4cm][l]{班级：}
+    \underline{\makebox[8.0cm][c]{信工2503}}\par\vspace{10pt}
+
+    \makebox[1.4cm][l]{姓名：}
+    \underline{\makebox[8.0cm][c]{陈源}}\par\vspace{10pt}
+
+    \makebox[1.4cm][l]{学号：}
+    \underline{\makebox[8.0cm][c]{3250103617}}
+  \end{minipage}
+
+  \vspace{2.0cm}
+  \sihao
+    实验日期：
+    \underline{\makebox[0.7cm][c]{2026}}年
+    \underline{\makebox[0.7cm][c]{12}}月
+    \underline{\makebox[0.7cm][c]{23}}日
+    星期\underline{\makebox[0.7cm][c]{三}}上午
+
+  \vspace{0.7cm}
+  \sihao 
+    浙江大学物理实验教学中心
+\end{center}
+
+\newpage
+\xiaosi\songti\mdseries % 后续正文统一使用小四不加粗的宋体
+
+\section{预习报告（10分）}
+
+  \subsection{实验综述（5分）}
+
+    \subsubsection{惠斯登电桥与交换法}
+    惠斯登电桥由比率臂$R_1$、$R_2$、比较电阻$R_s$及待测电阻$R_x$组成。
+    接通电源后，调节$R_s$使检流计示零，此时两输出端等电位，两支路的分压比相同，故$R_x=(R_1/R_2)R_s$。
+    保持比率臂不动，交换$R_x$与比较电阻的位置，再调至平衡，记比较电阻读数为$R_s'$，则
+    \[
+      R_x=\frac{R_1}{R_2}R_s,\qquad R_x=\frac{R_2}{R_1}R_s',\qquad
+      \overline{R}_x=\sqrt{R_sR_s'}
+    \]
+
+    \begin{figure}[H]
+      \centering
+      \includegraphics[width=0.4\linewidth]{figures/图1.png}
+      \caption{惠斯登电桥电路图}
+    \end{figure}
+
+    \subsubsection{电桥灵敏度与测量不确定度}
+    先用低灵敏度粗调，接近平衡后提高灵敏度细调。检流计按键宜短按，避免指针超量程。
+    平衡后固定比率臂，将$R_s$改变$\Delta R_s^*$，记指针偏转$\Delta d$格，则
+    \[
+      S=\frac{|\Delta d|}{|\Delta R_s^*|/R_s},\qquad
+      \Delta R_x=\overline{R}_x\sqrt{\varepsilon_s^2+\left(\frac{0.2}{S}\right)^2}
+    \]
+
+    其中$\varepsilon_s$为比较电阻箱引入的相对不确定度，$0.2/S$为按最小可辨偏转$0.2$格估算的分辨限贡献。
+    最后以$R_x=(\overline{R}_x\pm\Delta R_x)$的形式给出结果，并注明单位。
+
+    \subsubsection{卧式非平衡电桥}
+    测量连续变化的电阻时，先使电桥平衡，再固定其余桥臂，用高内阻数字电压表读取输出电压$U=U_B-U_D$。
+    设供电电压为$E$，忽略电压表的负载效应，由两支路分压可得
+    \[
+      U=E\left(\frac{R_x}{R_1+R_x}-\frac{R_3}{R_2+R_3}\right)
+    \]
+
+    卧式接法取$R_2=R_3$，预调平衡后$R_1=R_x=R$。升温使待测电阻变为$R+\Delta R$，令$\delta=\Delta R/R$，则
+    \[
+      U=\frac{E\delta}{4+2\delta},\qquad \Delta R=\frac{4RU}{E-2U}
+    \]
+
+    \begin{figure}[H]
+      \centering
+      \includegraphics[width=0.4\linewidth]{figures/图2.png}
+      \caption{非平衡电桥电路图}
+    \end{figure}
+
+    \subsubsection{铜电阻温度系数的测量}
+    接入Cu50铜电阻，将$R_2$、$R_3$设为$30\,\Omega$，从$50\,\Omega$附近调节$R_1$至电桥平衡，记此时$R_1=R$。
+    加热时每隔$5\,{}^\circ\mathrm{C}$记录稳定的$t$与$U$，换算得$R(t)=R+\Delta R$。
+
+    在实验温区内，铜电阻可近似写成$R(t)=R_0(1+\alpha t)$。对$R(t)$与$t$作线性拟合，有
+    \[
+      R(t)=kt+b,\qquad R_0=b,\qquad \alpha=\frac{k}{b}
+    \]
+
+    截距$b$对应$0\,{}^\circ\mathrm{C}$时的电阻，$\alpha$的单位为$\mathrm{K}^{-1}$。
+
+  \subsection{实验重点（3分）}
+  \begin{enumerate}
+    \item 掌握直流平衡电桥的原理，学会自组电桥测量未知电阻
+    \item 掌握直流非平衡电桥的原理，学会自组电桥并测量变温电阻温度系数
+    \item 学会如何对测量结果进行误差分析
+  \end{enumerate}
+
+  \subsection{实验难点（2分）}
+  \begin{enumerate}
+    \item 选择合适的比率臂和检流计档位，准确判断交换前后的平衡点。
+    \item 测定电桥灵敏度，区分电阻箱误差和检流计分辨限的影响。
+    \item 准确预调零并记录温度与电压，用非线性关系换算电阻并拟合温度系数。
+  \end{enumerate}
+
+\section{实验操作与原始数据（50分）}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\linewidth]{figures/图3.png}
+  \caption{实验原始数据}
+\end{figure}
+
+\section{结果与分析（30分）}
+
+  \subsection{数据处理与结果（20分）}  
+
+    \subsubsection{自组电桥测未知电阻}
+    实验测得数据如下：
+
+    \begin{table}[H]
+      \centering
+      \caption{电桥交换前后的测量数据}
+      \begin{tabular}{ccccccc}
+        \toprule
+         & $R_1/\Omega$ & $R_2/\Omega$ & $R_s/\Omega$ & $R_s'/\Omega$ & $\Delta d$ & $\Delta R_s^{*}/\Omega$ \\
+        \midrule
+        交换前 & 400 & 400 & 222.7 & $\times$ & 5.6 & 0.1 \\
+        交换后 & 400 & 400 & $\times$ & 222.6 & 4.6 & 0.1 \\
+        \bottomrule
+      \end{tabular}
+    \end{table}
+
+    本次实验，交换前后均保持比率臂$R_1=R_2=400\,\Omega$不变。
+    第一次调平衡读得$R_s=222.7\,\Omega$，交换后重新调平衡读得$R_s'=222.6\,\Omega$。
+    将两次的平衡关系相乘可消去比率臂之比，取几何平均得到
+    \[
+      \overline{R}_x=\sqrt{R_sR_s'}=\sqrt{222.7\times222.6}\,\Omega\approx222.650\,\Omega
+    \]
+
+    测灵敏度时，每次都从各自的平衡点把电阻箱改变$0.1\,\Omega$，记这个改变量为$\Delta R_s^*$。
+    $\Delta d$为直接读数，无需单位。
+    以$R_{s,1}=R_s$、$R_{s,2}=R_s'$代入，有
+    \[
+      S_i=\frac{|\Delta d_i|}{|\Delta R_s^*|/R_{s,i}},\qquad
+      S_1=\frac{5.6}{0.1/222.7}=12471.2,\qquad
+      S_2=\frac{4.6}{0.1/222.6}=10239.6
+    \]
+
+    取电阻箱档数$m=6$，电阻箱和检流计分辨限引入的相对不确定度分别为
+    \[
+      \varepsilon_{s,i}=0.001+\frac{0.002\,m\,\Omega}{R_{s,i}},\qquad
+      \varepsilon_{d,i}=\frac{0.2}{S_i}
+    \]
+
+    代入后，电阻箱项两次均约为$1.054\times10^{-3}$，分辨限项分别为$1.604\times10^{-5}$和$1.953\times10^{-5}$。
+    两项按平方和开方，得$E_i=\sqrt{\varepsilon_{s,i}^2+\varepsilon_{d,i}^2}$，
+    两次均约为$0.1054\%$。几何平均对两次读数的相对变化各取一半，因此
+    \[
+      \Delta R_x=\frac{\overline{R}_x}{2}\sqrt{E_1^2+E_2^2}
+      \approx\frac{222.650\,\Omega}{2}\sqrt{2(0.001054)^2}\approx0.166\,\Omega
+    \]
+
+    最终结果为$R_x=(222.65\pm0.17)\,\Omega$。
+
+    \subsubsection{用非平衡电桥测铜电阻（Cu50）温度系数}
+    实验测得数据如下：
+    
+    \begin{table}[H]
+      \centering
+      \caption{铜电阻（Cu50）温度系数测量数据}
+      \begin{tabular}{cccccccccc}
+        \toprule
+        次数 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\
+        \midrule
+        温度 $t/{}^\circ\mathrm{C}$ & 14.2 & 25.0 & 30.0 & 35.0 & 40.0 & 45.0 & 50.0 & 55.0 & 60.0 \\
+        $U/\mathrm{mV}$ & 0.0 & 58.0 & 85.2 & 111.1 & 137.3 & 162.3 & 187.0 & 211 & 236 \\
+        $\Delta R/\Omega$ & 0.00 & 2.19 & 3.24 & 4.27 & 5.32 & 6.35 & 7.38 & 8.40 & 9.48 \\
+        $R_t/\Omega$ & 55.50 & 57.69 & 58.74 & 59.77 & 60.82 & 61.85 & 62.88 & 63.90 & 64.98 \\
+        \bottomrule
+      \end{tabular}
+    \end{table}
+
+    预调平衡时$t=14.2\,{}^\circ\mathrm{C}$、$R=55.5\,\Omega$，供电电压为$E=6.0\,\mathrm{V}$。
+    数据处理方式如下，以$25.0\,{}^\circ\mathrm{C}$为例，
+    先将$U=58.0\,\mathrm{mV}$换成$0.0580\,\mathrm{V}$，再计算
+    \[
+      \Delta R=\frac{4RU}{E-2U}
+      =\frac{4\times55.5\times0.0580}{6.0-2\times0.0580}\,\Omega\approx2.19\,\Omega,\qquad
+      R_t=R+\Delta R\approx57.69\,\Omega
+    \]
+
+    其余各点按同样的方法换算。调平衡时$U=0$，因此第一点的$\Delta R=0$，$R_t=55.50\,\Omega$。
+    数据处理好后，将$R_t$与$t$作图并线性拟合，得到如下结果。
+
+    \begin{figure}[H]
+      \centering
+      \includegraphics[width=0.7\linewidth]{figures/图4.png}
+      \caption{Cu50电阻随温度的变化及线性拟合}
+    \end{figure}
+
+    用未舍入的电阻值对图4中的九个点作最小二乘拟合。
+    记温度和电阻的平均值为$\bar t$和$\bar R_t$，斜率和截距为
+    \[
+      k=\frac{\sum_{i=1}^{9}(t_i-\bar t)(R_{t,i}-\bar R_t)}{\sum_{i=1}^{9}(t_i-\bar t)^2}
+      \approx\frac{364.483}{1761.902}\,\Omega/{}^\circ\mathrm{C}
+      \approx0.20687\,\Omega/{}^\circ\mathrm{C},\qquad b=\bar R_t-k\bar t\approx52.54\,\Omega
+    \]
+
+    将拟合式$R_t=kt+b$与$R_t=R_0(1+\alpha t)$比较，可知截距$b$是外推得到的零摄氏度电阻$R_0$，
+    斜率$k$等于$R_0\alpha$，于是
+    \[
+      \alpha=\frac{k}{b}\approx\frac{0.20687}{52.54}\,\mathrm{K}^{-1}
+      \approx3.937\times10^{-3}\,\mathrm{K}^{-1}
+    \]
+
+    与Cu50标称值$\alpha_{\mathrm{ref}}=4.28\times10^{-3}\,\mathrm{K}^{-1}$相比，实测值偏低，
+    相对误差为$\varepsilon=|3.93741-4.28|/4.28\times100\%\approx8.00\%$。
+    根据分析，本次温区内的温阻关系近似线性（$R^2=0.99997$），因此可能是引线和接触电阻会抬高截距，使算出的温度系数偏低。
+
+  \subsection{误差分析（10分）}
+  \noindent（1）自组电桥测未知电阻。
+  两次平衡读数仅差$0.1\,\Omega$，测得$R_x=(222.65\pm0.17)\,\Omega$。
+  \begin{enumerate}
+    \item 电阻箱的示值和实际阻值略有差别。交换法能抵消比率臂阻值不准带来的影响，但不能消除电阻箱本身的误差。
+    \item 接近平衡时，指针的小幅偏转不容易分辨，读数看起来是零时，电桥也可能还有一点不平衡。
+    \item 交换时需要重新接线，接线柱的松紧和接触状态可能改变，使两次调到平衡时的读数略有差别。
+  \end{enumerate}
+
+  \noindent（2）用非平衡电桥测铜电阻温度系数。
+  实测温度系数为$3.937\times10^{-3}\,\mathrm{K}^{-1}$，比标称值低约$8.00\%$。
+  \begin{enumerate}
+    \item 升温时，如果温度计读数已经上升，而铜电阻还没升到同样的温度，记录的温升就会偏大，拟合出的温度系数也会偏小。
+    \item 如果引线和接点带来的电阻基本不随温度变化，它们会把各点的电阻一起抬高，斜率变化不大，
+    但外推得到的零摄氏度电阻偏大，因此算出的温度系数偏小。
+  \end{enumerate}
+
+\section{实验探讨与思考题（10分）}
+
+  \subsection{实验探讨}
+    通过本次实验我认识到平衡电桥和非平衡电桥的区别在于怎样利用输出电压。
+    测未知电阻时，把电桥调到零，再根据各桥臂的阻值关系求出结果；
+    测铜电阻的温度系数时，只在起始温度调零，之后就用偏离零点的电压来反映电阻变化。
+
+    实验接线时先断电，接好组成桥路的各电阻，再接入电源和检流计，核对接线后再通电。
+    调节时先用低灵敏度挡粗调，接近平衡后再细调，以免检流计指针偏转过大。
+
+  \subsection{思考题}
+
+    \subsubsection{为了提高电桥测量灵敏度，应采取哪些措施？为什么？}
+    接近平衡时，可换用灵敏度较高的检流计挡位，使同样的电流变化产生更明显的指针偏转。
+    适当提高供电电压，也能增大相同电阻变化引起的桥路输出。
+    不过应注意供电电压应控制在合适范围内，避免桥臂电阻因发热而改变阻值。
+
+    \subsubsection{用电桥测电阻时，若线路接通后检流计指针总是往一个方向偏转或总不偏转，试分析是什么原因？}
+    指针始终向同一方向偏转，说明电桥输出没有变号，常见原因是比率臂选得不合适，或电阻箱的调节范围没有覆盖平衡点。
+    若指针始终不偏转，可先刻意改变电阻箱的阻值；若仍无响应，应检查供电、检流计及各处接线。
+
+    \subsubsection{惠斯登电桥比率臂选取的原则是什么？为什么要这样选取？}
+    先估计待测电阻的大小，再选择比率臂，使平衡时电阻箱的读数落在有效量程内，并能用上较多的有效位数。
+    读数过小，同样的调节步长所占的比例就更大。若量程允许，可用等臂接法，这样平衡时比较电阻就等于待测电阻。
+
+    \subsubsection{简述非平衡电桥与平衡电桥之间的区别。}
+    平衡电桥以检流计示零为判据，通过调节比较电阻使输出端等电位，再按桥臂的阻值关系求出未知电阻。
+    非平衡电桥通常先设定一个参考状态，测量时固定其余桥臂，根据输出电压的大小和方向换算电阻变化，适合连续测量。
+
+    \subsubsection{非平衡电桥在工程中有哪些应用？举例说明。}
+    非平衡电桥常用于电子秤。物体放上秤盘后，传感器的弹性体发生微小变形，贴在上面的应变片电阻随之改变。
+    桥路把微小的阻值变化转换成电压信号，再经放大和标定，就能得到物体的质量。类似的电桥也可用于测量压力。
+
+\vspace*{\fill} % 使下面内容在页面底部显示
+\noindent
+\begin{minipage}{\textwidth}
+  注意事项：
+
+  \begingroup
+    \setlength{\leftskip}{2em} % 1--4整体向右缩进两个汉字宽度
+    1. 用PDF格式上传“实验报告”，文件名：学生姓名+学号+实验名称+周次。
+
+    2. “实验报告”必须递交在“学在浙大”本课程内对应实验项目的“作业”模块内。
+
+    3. “实验报告”成绩必须在“浙江大学物理实验教学中心网站”-“选课系统”内查询。
+
+    4. 教学评价必须在“浙江大学物理实验教学中心网站”-“选课系统”内进行，学生必须进行教学评价，才能看到实验报告成绩，教学评价须在本次实验结束之后3天内进行。\par
+  \endgroup
+
+  \begin{center}
+    {\CJKfontspec[AutoFakeBold=2.5]{SimSun}\bfseries 浙江大学物理实验教学中心制}
+  \end{center}
+\end{minipage}
+
+\end{document}
